@@ -1,0 +1,12 @@
+# Patch for tools/train.py. Keep layers 0-22 from the Ultralytics model.
+base: cfg/models/26/yolo26.yaml
+scale: s
+nc: 8
+
+# Replace only Detect. P2 reads P3 and the stride-4 backbone feature.
+# The original P3, P4 and P5 feature maps are unchanged.
+replacement:
+  - [16, 1, nn.Upsample, [None, 2, nearest]]
+  - [[-1, 2], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, true]]
+  - [[25, 16, 19, 22], 1, Detect, [nc]]

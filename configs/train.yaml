@@ -1,0 +1,40 @@
+# AI-TOD-v2, one GPU. Both stages share a single 100-epoch LR schedule.
+names: [airplane, bridge, storage-tank, ship, swimming-pool, vehicle, person, wind-mill]
+schedule:
+  - {start: 1, end: 17, batch: 2}
+  - {start: 18, end: 100, batch: 8}
+validation_batch: 4
+
+train:
+  imgsz: 800
+  epochs: 100
+  workers: 4
+  seed: 17
+  deterministic: true
+  cls_remap: false
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.1
+  cos_lr: false
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  amp: true
+  nbs: 64
+  multi_scale: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  close_mosaic: 10
+  fraction: 1.0
+  val: true
+  patience: 101
+  save: true
+  save_period: 20
+  max_det: 1500
+  nms: false
+  plots: false
+  cache: false

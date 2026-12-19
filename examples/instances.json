@@ -1,0 +1,12 @@
+{
+  "images": [
+    {"id": 1, "width": 128, "height": 128, "file_name": "synthetic-1.png"},
+    {"id": 2, "width": 128, "height": 128, "file_name": "synthetic-2.png"}
+  ],
+  "categories": [{"id": 1, "name": "object"}],
+  "annotations": [
+    {"id": 1, "image_id": 1, "category_id": 1, "bbox": [40, 40, 6, 8], "area": 48, "iscrowd": 0},
+    {"id": 2, "image_id": 1, "category_id": 1, "bbox": [44.5, 40, 6, 8], "area": 48, "iscrowd": 0},
+    {"id": 3, "image_id": 2, "category_id": 1, "bbox": [60, 60, 5, 5], "area": 25, "iscrowd": 0}
+  ]
+}
